@@ -8,7 +8,7 @@ const sender = 'hey.pawlaroid@gmail.com';
 const orderSender = 'orders@pawlaroid.co';
 const addressPattern = /^[^\s<>()\[\],;:"\\@]+@[^\s<>()\[\],;:"\\@]+$/u;
 const stripePayments = 'https://dashboard.stripe.com/acct_1UkCbfPrpbAZw2mt/payments';
-const productionImages = 'https://vercel.com/giakimx-6477s-projects/pawlaroid/stores/blob/store_m8ovW5H0hNd7bRIf/manage-blobs?directory=checkout%2Flive';
+const productionImages = 'https://vercel.com/giasprojects/pawlaroid/stores/blob/store_m8ovW5H0hNd7bRIf/manage-blobs';
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -39,10 +39,10 @@ export function confirmationMessage(id, receipt, receiptUrl, thumbnails = [], fu
     ['Order total', money(receipt.total)],
   ];
   const next = fulfillmentFolder
-    ? `Open ${fulfillmentFolder}/ in Production images to find the artwork and fulfillment sheet.`
+    ? `Open Production images to find the artwork and fulfillment sheet in ${fulfillmentFolder}/.`
     : 'We’ll process your order within one business day and email you when it ships. Please allow at least two weeks for personalization and delivery.';
   const links = fulfillmentFolder
-    ? [['Stripe payment', stripePayments], ['Production images', productionImages]]
+    ? [['Stripe payment', stripePayments], ['Production images', `${productionImages}?directory=${encodeURIComponent(`checkout/live/${fulfillmentFolder}`)}`]]
     : [['View your order', receiptUrl]];
   const support = fulfillmentFolder ? '' : `Questions? Reply to this email or contact <a href="mailto:${sender}" style="color:#191815">${sender}</a>.`;
   const html = `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;color:#191815;background:#fff;font:16px/1.5 Arial,sans-serif">

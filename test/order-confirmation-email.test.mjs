@@ -100,7 +100,7 @@ test('fulfillment email shares the order summary and retries independently of th
     assert.match(body, /Qty 2/);
     assert.match(body, /\$63\.99/);
     assert.match(body, /https:\/\/dashboard\.stripe\.com\/acct_1UkCbfPrpbAZw2mt\/payments/);
-    assert.match(body, /manage-blobs\?directory=checkout%2Flive/);
+    assert.ok(body.includes('https://vercel.com/giasprojects/pawlaroid/stores/blob/store_m8ovW5H0hNd7bRIf/manage-blobs?directory=checkout%2Flive%2F2612081619-gig'));
     assert.doesNotMatch(body, /cs_test_sample|Private Street|3135550100/);
   }
 });
