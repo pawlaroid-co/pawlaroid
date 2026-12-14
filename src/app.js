@@ -370,6 +370,10 @@ function uploadView() {
   </section>`;
 }
 
+function replacePhotoLink() {
+  return link(photosIcon + ' Try different photo', createUrl(1), 'text-link photo-action replace-photo');
+}
+
 function cropView(item) {
   return `<div class="studio-grid crop-grid">
     <div class="crop-heading">
@@ -383,7 +387,7 @@ function cropView(item) {
         <p id="crop-help" class="muted fine"><strong>Drag the photo to adjust the crop</strong></p>
         ${action('Reset crop', 'reset', 'text-link', 'disabled')}
       </div>
-    </div>${link(photosIcon + ' Try different image', createUrl(1), 'text-link photo-action replace-photo')}</div>
+    </div>${replacePhotoLink()}</div>
     <section class="studio-controls">
       <fieldset><legend>Photo orientation</legend>
         <div class="segments">${Object.entries({ horizontal: 'Horizontal (4:3)', vertical: 'Vertical (3:4)' }).map(([value, label]) =>
@@ -392,7 +396,7 @@ function cropView(item) {
       <div class="zoom"><label for="zoom">Zoom</label><output id="zoom-value" for="zoom"></output>
         <input id="zoom" type="range" min="1" max="${product.maxZoom}" step="0.01" value="${item.crop.zoom}">
       </div>
-      <div class="actions">
+      <div class="actions studio-next-action">
         ${action('Looks good ' + arrow, 'approve', 'button primary', 'id="approve" disabled')}
       </div>
     </section>
@@ -449,6 +453,9 @@ function sizeGuideChart() {
 
 function reviewView(item, editing) {
   return `<div class="studio-grid review-grid">
+    <div class="review-heading">
+      <p class="eyebrow">STEP 03 / 03</p><h1>Your Pawlaroid Tee</h1>
+    </div>
     <div class="review-preview">
       <div class="preview-stage tee-stage">
         <div id="shirt-front" data-front>${tee(item, true)}</div>
@@ -456,21 +463,23 @@ function reviewView(item, editing) {
         ${action(zoomIcon, 'zoom-tee', 'tee-zoom-button', 'aria-label="Zoom in" aria-controls="shirt-front shirt-back"')}
         ${action(chevron, 'flip-tee', 'mockup-toggle', 'aria-controls="shirt-front shirt-back" aria-label="Show back of T-shirt"')}
       </div>
-      ${link(pencilIcon + ' Edit photo', createUrl(2), 'text-link photo-action')}
+      <div class="review-photo-actions">
+        ${replacePhotoLink()}
+        ${link(pencilIcon + ' Edit image', createUrl(2), 'text-link photo-action')}
+      </div>
     </div>
     <section class="studio-controls">
-      <p class="eyebrow">STEP 03 / 03</p><h1>Your Pawlaroid Tee</h1>
       ${designDemo ? '<p>Preview your framed photo on a virtual tee.</p>' : `<div class="price-batch">
         <p class="product-price">${money()}</p>
         <div class="batch-progress">
-          <label for="batch-progress"><span data-batch-count>${batchCount.toLocaleString('en-US')}</span> out of ${product.batch.total.toLocaleString('en-US')} join this batch round!</label>
+          <label for="batch-progress"><span data-batch-count>${batchCount.toLocaleString('en-US')}</span> out of ${product.batch.total.toLocaleString('en-US')} joined this batch round!</label>
           <progress id="batch-progress" value="${Math.min(batchCount, product.batch.total)}" max="${product.batch.total}"></progress>
         </div>
       </div>
       <fieldset><legend>Select size</legend><div class="sizes">
         ${product.sizes.map(size => `<label><input type="radio" name="size" value="${size.id}" ${size.id === item.size ? 'checked' : ''}><span>${size.id}</span></label>`).join('')}
       </div></fieldset>
-      <div class="actions">${action((editing ? 'update in cart' : 'Save to cart') + ' ' + arrow, 'save-item', 'button primary', 'id="save-item" disabled')}
+      <div class="actions studio-next-action">${action((editing ? 'update in cart' : 'Save to cart') + ' ' + arrow, 'save-item', 'button primary', 'id="save-item" disabled')}
       </div>`}
       <details class="size-guide"><summary>Size guide</summary>
         ${sizeGuideChart()}
