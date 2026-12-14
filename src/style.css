@@ -544,7 +544,7 @@ legend, .zoom label { font-weight: 700; font-size: 14px; padding: 0; margin-bott
 .photo-action { display: flex; width: fit-content; gap: 8px; margin-inline: auto; text-decoration: none; opacity: .6; }
 .review-photo-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
 .review-photo-actions .photo-action { margin-inline: 0; }
-.tee-stage { position: relative; background: white; aspect-ratio: 1 / 1.12; }
+.tee-stage { position: relative; background: white; aspect-ratio: 1 / 1.456; }
 .tee-stage > div { width: 100%; max-width: 100%; }
 .mockup-toggle {
   position: absolute;
@@ -591,12 +591,16 @@ legend, .zoom label { font-weight: 700; font-size: 14px; padding: 0; margin-bott
 .cart-preview figcaption { text-align: center; color: var(--ink); font-size: 12px; margin-top: 5px; }
 @media (max-width: 720px) {
   .tee-stage {
-    --review-preview-height: calc(1.12 * clamp(145px, calc(100svh - 500px), 280px));
+    --review-preview-height: calc(1.456 * clamp(145px, calc(100svh - 500px), 280px));
     min-height: calc(var(--review-preview-height) + 2px);
     aspect-ratio: auto;
   }
   .tee-stage > div { width: min(100%, var(--review-preview-height)); }
   .review-purchase-options { margin-top: 4px; }
+}
+@media (max-width: 380px) {
+  .review-heading { margin-bottom: 8.5px; }
+  .review-purchase-options { margin-top: 0; }
 }
 .photo-column, .review-preview { text-align: center; }
 .mockup-toggle, .mockup-toggle:hover { border: 0; background: transparent; color: var(--ink); font-size: 20px; }
