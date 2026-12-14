@@ -63,6 +63,7 @@ try {
   const cropReady = () => wait('document.querySelector("#approve:enabled") !== null');
   const reviewReady = () => wait('document.querySelector("#artwork")?.width > 300');
   const checked = name => evaluate(`document.querySelector('[name="${name}"]:checked')?.value`);
+  const selectSize = size => click(`input[name="size"][value="${size}"]`);
   const artwork = async () => createHash('sha256').update(await evaluate('document.querySelector("#artwork").toDataURL()')).digest('hex');
   const resize = (width, height, mobile) => send('Emulation.setDeviceMetricsOverride', { width, height, mobile, deviceScaleFactor: 1 });
   const fits = () => evaluate('document.documentElement.scrollWidth <= innerWidth');
@@ -209,7 +210,7 @@ try {
   await heading('Your Pawlaroid Tee');
   await reviewReady();
   assert.equal(await evaluate('document.querySelector("#save-item").disabled'), true);
-  assert.equal(await evaluate('document.querySelector("#batch-progress").position'), 1);
+  assert.equal(await evaluate('document.querySelector("#batch-progress")'), null);
   assert.equal(await evaluate(`(() => {
     const shirt = document.querySelector('#shirt-front .tee').getBoundingClientRect();
     const art = document.querySelector('#shirt-front .tee-art').getBoundingClientRect();
@@ -233,7 +234,7 @@ try {
   await click('.progress a[href="/create?step=3"]');
   await reviewReady();
   const approvedArtwork = await artwork();
-  await click('[value="M"]');
+  await selectSize('M');
   await click('#save-item');
   await heading('YOUR BAG');
   const savedArtwork = await evaluate(`(async () => {
@@ -255,7 +256,7 @@ try {
   assert.equal(await checked('orientation'), 'vertical');
   await click('#approve');
   await reviewReady();
-  await click('[value="L"]');
+  await selectSize('L');
   await click('#save-item');
   await heading('YOUR BAG');
   assert.equal(await evaluate('document.querySelectorAll(".cart-item").length'), 2);
@@ -293,9 +294,9 @@ try {
   await click('[name="size-unit"][value="in"]');
   assert.equal(await evaluate('document.querySelector(".size-guide table").getAttribute("aria-label")'), 'Garment measurements in inches');
   assert.equal(await fits(), true);
-  await click('[value="3XL"]');
+  await selectSize('3XL');
   assert.equal(await checked('size'), '3XL');
-  await click('[value="S"]');
+  await selectSize('S');
   await click('#save-item');
   await heading('YOUR BAG');
   assert.equal(await evaluate('document.querySelectorAll(".cart-item").length'), 2);

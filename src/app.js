@@ -83,7 +83,6 @@ const checkoutUnavailable = () => checkoutConfig?.checkoutMode === 'unavailable'
 const storesOrderFiles = () => checkoutConfig?.storesOrderFiles === true;
 const shippingCheckoutNote = () => `${stripeActive() && checkoutConfig.calculatesTax
   ? 'Shipping and tax are calculated at checkout.' : 'Tax included, shipping calculated at checkout.'}<br>Estimated shipping 2+ weeks.`;
-let batchCount = product.batch.startingCount;
 let stripeOrder = null;
 const paymentReference = () => route().searchParams.get('order');
 
@@ -469,16 +468,12 @@ function reviewView(item, editing) {
       </div>
     </div>
     <section class="studio-controls">
-      ${designDemo ? '<p>Preview your framed photo on a virtual tee.</p>' : `<div class="price-batch">
+      ${designDemo ? '<p>Preview your framed photo on a virtual tee.</p>' : `<div class="review-purchase-options">
         <p class="product-price">${money()}</p>
-        <div class="batch-progress">
-          <label for="batch-progress"><span data-batch-count>${batchCount.toLocaleString('en-US')}</span> out of ${product.batch.total.toLocaleString('en-US')} joined this batch round!</label>
-          <progress id="batch-progress" value="${Math.min(batchCount, product.batch.total)}" max="${product.batch.total}"></progress>
-        </div>
+        <fieldset class="review-sizes" aria-label="Select size">
+          <div class="segments">${product.sizes.map(size => `<label><input type="radio" name="size" value="${size.id}" ${size.id === item.size ? 'checked' : ''}><span>${size.id}</span></label>`).join('')}</div>
+        </fieldset>
       </div>
-      <fieldset><legend>Select size</legend><div class="sizes">
-        ${product.sizes.map(size => `<label><input type="radio" name="size" value="${size.id}" ${size.id === item.size ? 'checked' : ''}><span>${size.id}</span></label>`).join('')}
-      </div></fieldset>
       <div class="actions studio-next-action">${action((editing ? 'update in cart' : 'Save to cart') + ' ' + arrow, 'save-item', 'button primary', 'id="save-item" disabled')}
       </div>`}
       <details class="size-guide"><summary>Size guide</summary>
@@ -760,17 +755,6 @@ function render(focus = false) {
     connection.href = 'https://checkout.stripe.com';
     connection.dataset.stripePreconnect = '';
     document.head.append(connection);
-  }
-  const batchProgress = app.querySelector('#batch-progress');
-  if (batchProgress) {
-    fetch('/api/checkout/batch-count').then(response => response.ok ? response.json() : null).then(result => {
-      if (!Number.isSafeInteger(result?.count) || result.count < product.batch.startingCount) return;
-      batchCount = Math.max(batchCount, result.count);
-      if (batchProgress.isConnected) {
-        batchProgress.value = Math.min(batchCount, batchProgress.max);
-        app.querySelector('[data-batch-count]').textContent = batchCount.toLocaleString('en-US');
-      }
-    }).catch(() => {});
   }
   if (showLanding && designDemo && !reducedMotion.matches) {
     void playLandingSlideshow(app.querySelector('.hero-tees'));
