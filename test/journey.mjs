@@ -125,11 +125,11 @@ try {
     const brand = document.querySelector('.brand');
     const logo = brand.getBoundingClientRect();
     return [Math.abs(logo.left + logo.width / 2 - document.documentElement.clientWidth / 2) < 1,
-      getComputedStyle(brand, '::after').backgroundColor];
-  })()`), [true, 'rgb(0, 88, 121)']);
+      brand.querySelector('img').getAttribute('src')];
+  })()`), [true, '/assets/logos/pawlaroid_logo_text.png']);
   await click('.brand');
   await click('.hero-button');
-  await heading('Choose a pet photo.');
+  await heading('Choose a photo.');
   assert.equal(await evaluate('document.querySelector(".photo-privacy a").getAttribute("href")'), '/policies#privacy-policy');
   await evaluate(`window.uploadFixture = async (width, height, mime, type = 'change', exif = false) => {
     const canvas = document.createElement('canvas');
@@ -165,7 +165,7 @@ try {
   await cropReady();
   assert.equal(await checked('orientation'), 'vertical');
   await click('.replace-photo');
-  await heading('Choose a pet photo.');
+  await heading('Choose a photo.');
   await evaluate("uploadFixture(2, 2, 'text/plain')");
   await wait('document.querySelector("#notice")?.textContent.includes("valid JPEG or PNG")');
 
@@ -226,7 +226,7 @@ try {
   await evaluate('history.forward()');
   await reviewReady();
   await click('.progress a[href="/create?step=1"]');
-  await heading('Choose a pet photo.');
+  await heading('Choose a photo.');
   await click('.progress a[href="/create?step=2"]');
   await cropReady();
   assert.equal(await artwork(), centeredArt);
@@ -249,7 +249,7 @@ try {
   console.log(`Desktop scripted upload to cart: ${((performance.now() - start) / 1000).toFixed(2)} s (automation timing, excludes human decisions).`);
 
   await click('[data-action="new"]');
-  await heading('Choose a pet photo.');
+  await heading('Choose a photo.');
   await evaluate("uploadFixture(640, 480, 'image/jpeg', 'drop', true)");
   await cropReady();
   assert.equal(await checked('orientation'), 'vertical');
@@ -358,7 +358,7 @@ try {
   assert.equal(await fits(), true);
   await capture('mobile');
   await click('.hero-button');
-  await heading('Choose a pet photo.');
+  await heading('Choose a photo.');
   await evaluate(`(async () => { const canvasFixture = document.createElement('canvas'); canvasFixture.width = canvasFixture.height = 320;
     const context = canvasFixture.getContext('2d');
     context.fillStyle = 'white';

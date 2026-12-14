@@ -295,7 +295,7 @@ function header() {
   return `<div class="site-masthead">
     ${designDemo ? '' : link(shippingAnnouncement, createUrl(1, null), 'shipping-banner', `data-restart aria-label="${shippingAnnouncement}. Start a new shirt"`)}
     <header class="site-header">
-      ${link('<img src="/assets/logos/logo-black.svg" alt="Pawlaroid home" width="146" height="35">', '/', 'brand', 'data-restart')}
+      ${link('<img src="/assets/logos/pawlaroid_logo_text.png" alt="Pawlaroid home" width="1480" height="335">', '/', 'brand', 'data-restart')}
       ${designDemo ? '' : action(`${bag}<span>Bag <span aria-hidden="true">·</span> <span class="bag-count">${count}</span></span>`, 'open-bag', 'bag-link', 'aria-haspopup="dialog" aria-controls="bag-drawer"')}
     </header>
   </div>`;
@@ -325,14 +325,14 @@ function landing() {
   return `<main id="main" tabindex="-1">
     <section class="hero">
       <div class="hero-copy">
-        ${designDemo ? '<h1>Try a pet photo on a tee</h1>' : '<h1 class="hero-storefront-title">Essential tee<br class="hero-title-mobile-break"> with<br class="hero-title-desktop-break"> your pet<br class="hero-title-mobile-break"> in polaroid</h1>'}
+        ${designDemo ? '<h1>Try a pet photo on a tee</h1>' : '<h1 class="hero-storefront-title">Memories you can wear</h1>'}
       </div>
       <div class="hero-artwork">
         <div class="hero-tees" role="img" aria-label="White Pawlaroid tee with examples of framed pet photos">${artwork}</div>
       </div>
       ${designDemo ? `<div class="hero-actions">
         ${link(`Start with a photo ${chevron}`, createUrl(1, null), 'button hero-button', 'data-restart')}
-      </div>` : '<p class="hero-actions intro-tagline">Custom Pet Photo T-Shirt,<br> made from your favorites</p>'}
+      </div>` : '<p class="hero-actions intro-tagline">Custom polaroid-style t-shirt,<br> only for you.</p>'}
     </section>
   </main>`;
 }
@@ -355,7 +355,7 @@ function uploadView() {
     </div>
     <div class="upload-panel">
       <div class="upload-copy">
-        <p class="eyebrow">STEP 01 / 03</p><h1 id="upload-title">Choose a pet photo.</h1>
+        <p class="eyebrow">STEP 01 / 03</p><h1 id="upload-title">Choose a photo.</h1>
         <p>Any photo works! We'll turn it into a Polaroid.</p>
       </div>
       <div class="drop-zone" data-drop>
@@ -378,6 +378,7 @@ function cropView(item) {
     <div class="photo-column"><div class="preview-stage crop-stage">
       <p id="developing-photo" role="status">Developing your photo…</p>
       <canvas hidden id="artwork" class="crop-preview" tabindex="0" role="img" aria-label="Framed pet photo. Drag or use arrow keys to reposition." aria-describedby="crop-help"></canvas>
+      <span class="crop-zoom-hint" aria-hidden="true">Pinch to zoom</span>
       <div class="crop-instructions">
         <p id="crop-help" class="muted fine"><strong class="crop-pointer-help">Drag the photo to adjust the crop</strong><strong class="crop-touch-help">Pinch to zoom and drag to adjust the crop</strong></p>
         ${action('Reset crop', 'reset', 'text-link', 'disabled')}
