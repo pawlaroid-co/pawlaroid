@@ -378,9 +378,9 @@ function cropView(item) {
     <div class="photo-column"><div class="preview-stage crop-stage">
       <p id="developing-photo" role="status">Developing your photo…</p>
       <canvas hidden id="artwork" class="crop-preview" tabindex="0" role="img" aria-label="Framed pet photo. Drag or use arrow keys to reposition." aria-describedby="crop-help"></canvas>
-      <span class="crop-zoom-hint" aria-hidden="true">Pinch to zoom</span>
+      <span class="crop-zoom-hint" aria-hidden="true">pinch to zoom, drag to adjust the crop</span>
       <div class="crop-instructions">
-        <p id="crop-help" class="muted fine"><strong class="crop-pointer-help">Drag the photo to adjust the crop</strong><strong class="crop-touch-help">Pinch to zoom and drag to adjust the crop</strong></p>
+        <p id="crop-help" class="muted fine"><strong>Drag the photo to adjust the crop</strong></p>
         ${action('Reset crop', 'reset', 'text-link', 'disabled')}
       </div>
     </div>${link(photosIcon + ' Try different image', createUrl(1), 'text-link photo-action replace-photo')}</div>

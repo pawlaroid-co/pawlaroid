@@ -253,7 +253,6 @@ h2 { font-size: clamp(29px, 4.2vw, 52px); line-height: 1.06; }
 .browse { position: relative; cursor: pointer; }
 .browse input { opacity: 0; position: absolute; inset: 0; width: 100%; cursor: pointer; }
 .browse:focus-within { outline: 2px solid var(--focus); outline-offset: 4px; }
-.crop-touch-help { display: none; }
 .studio-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr); gap: clamp(26px, 5vw, 76px); align-items: start; }
 .crop-grid { --crop-gap: 12px; grid-template-areas: "photo heading" "photo controls"; grid-template-rows: auto 1fr; row-gap: 0; }
 .crop-heading { grid-area: heading; padding-top: 13px; }
@@ -278,14 +277,17 @@ h2 { font-size: clamp(29px, 4.2vw, 52px); line-height: 1.06; }
     z-index: 1;
     inset-block-start: var(--crop-gap);
     justify-self: center;
+    width: max-content;
+    max-width: calc(100% - 24px);
     padding: 7px 12px;
     border-radius: 999px;
     background: rgb(25 24 21 / 65%);
     color: white;
     font-size: 13px;
     font-weight: 600;
+    text-align: center;
     pointer-events: none;
-    animation: crop-zoom-hint 1s ease-in-out both;
+    animation: crop-zoom-hint 4s ease-in-out both;
   }
 }
 @keyframes crop-zoom-hint {
@@ -500,8 +502,7 @@ legend, .zoom label { font-weight: 700; font-size: 14px; padding: 0; margin-bott
   }
   .crop-preview { max-height: min(100%, 330px); transform: scale(1.1); }
   .crop-instructions { column-gap: 6px; }
-  .studio-controls .zoom, .crop-pointer-help { display: none; }
-  .crop-touch-help { display: inline; }
+  .studio-controls .zoom, #crop-help { display: none; }
   .tee-stage { max-width: 100%; }
   .studio-controls { padding-top: 5px; }
   .actions .button { width: 100%; }
