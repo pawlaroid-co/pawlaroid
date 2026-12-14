@@ -11,6 +11,7 @@ const blankShirt = frontMockup;
 const bag = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 8h15l1 13h-17l1-13Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>';
 const photosIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11a2 2 0 0 1 2 2v10"/><rect x="3" y="7" width="15" height="13" rx="2"/><circle cx="8" cy="11.5" r="1"/><path d="m4 18 4-4 3 2 3-4 4 4"/></svg>';
 const pencilIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg>';
+const resetIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1 7"/></svg>';
 const zoomIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5M8 10.5h5"/><path class="zoom-plus" d="M10.5 8v5"/></svg>';
 const backShirt = '/assets/mockups/white-tee-blank-back.webp';
 const chevron = '<span class="mockup-chevron" aria-hidden="true"></span>';
@@ -378,15 +379,18 @@ function cropView(item) {
     <div class="crop-heading">
       <p class="eyebrow">STEP 02 / 03</p><h1>Edit your pawlaroid photo</h1>
     </div>
-    <div class="photo-column"><div class="preview-stage crop-stage">
-      <p id="developing-photo" role="status">Developing your photo…</p>
-      <canvas hidden id="artwork" class="crop-preview" tabindex="0" role="img" aria-label="Framed pet photo. Drag or use arrow keys to reposition." aria-describedby="crop-help"></canvas>
-      <span class="crop-zoom-hint" aria-hidden="true">pinch to zoom, drag to adjust the crop</span>
-      <div class="crop-instructions">
+    <div class="photo-column">
+      <div class="preview-stage crop-stage">
+        <p id="developing-photo" role="status">Developing your photo…</p>
+        <canvas hidden id="artwork" class="crop-preview" tabindex="0" role="img" aria-label="Framed pet photo. Drag or use arrow keys to reposition." aria-describedby="crop-help"></canvas>
+        <span class="crop-zoom-hint" aria-hidden="true">pinch to zoom, drag to adjust the crop</span>
         <p id="crop-help" class="muted fine"><strong>Drag the photo to adjust the crop</strong></p>
-        ${action('Reset crop', 'reset', 'text-link', 'disabled')}
       </div>
-    </div>${replacePhotoLink()}</div>
+      <div class="studio-photo-actions crop-photo-actions">
+        ${replacePhotoLink()}
+        ${action(resetIcon + ' Reset crop', 'reset', 'text-link photo-action', 'disabled')}
+      </div>
+    </div>
     <section class="studio-controls">
       <fieldset><legend>Photo orientation</legend>
         <div class="segments">${Object.entries({ horizontal: 'Horizontal (4:3)', vertical: 'Vertical (3:4)' }).map(([value, label]) =>
@@ -462,7 +466,7 @@ function reviewView(item, editing) {
         ${action(zoomIcon, 'zoom-tee', 'tee-zoom-button', 'aria-label="Zoom in" aria-controls="shirt-front shirt-back"')}
         ${action(chevron, 'flip-tee', 'mockup-toggle', 'aria-controls="shirt-front shirt-back" aria-label="Show back of T-shirt"')}
       </div>
-      <div class="review-photo-actions">
+      <div class="studio-photo-actions review-photo-actions">
         ${replacePhotoLink()}
         ${link(pencilIcon + ' Edit image', createUrl(2), 'text-link photo-action')}
       </div>
