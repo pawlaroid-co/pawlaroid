@@ -540,7 +540,7 @@ legend, .zoom label { font-weight: 700; font-size: 14px; padding: 0; margin-bott
 .studio-photo-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
 .studio-photo-actions .photo-action { margin-inline: 0; }
 .tee-stage {
-  --review-preview-ratio: 1.3104;
+  --review-preview-ratio: 1.402128;
   position: relative;
   background: white;
   aspect-ratio: 1 / var(--review-preview-ratio);
