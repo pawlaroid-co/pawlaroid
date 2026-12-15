@@ -1,3 +1,4 @@
+import { playIntro } from './intro.js';
 import { instagramUrl, legalOperatorName, policyGroups, policyUrl } from './policies.js';
 import { flashPresetVersion } from './flash-preset.js';
 import { money, product } from './config.js';
@@ -34,7 +35,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const designDemo = document.querySelector('meta[name="pawlaroid-mode"]')?.content === 'design-demo';
 let showLandingIntro = !designDemo && location.pathname === '/' && !reducedMotion.matches &&
   performance.getEntriesByType('navigation')[0]?.type !== 'back_forward';
-let introTimer;
+let cancelIntro;
 let policyContent;
 let checkoutConfig;
 let policyRequest;
@@ -316,23 +317,21 @@ function footer() {
 }
 
 function landing() {
-  const artwork = showLandingIntro
-    ? '<img class="hero-intro" src="/assets/landing/intro.webp" alt="" width="1256" height="1054" fetchpriority="high">'
-    : Array.from({ length: 15 }, (_, index) =>
+  const artwork = Array.from({ length: 15 }, (_, index) =>
     `<img class="hero-photo" ${index === 0 ? 'src' : 'data-src'}="/assets/landing/tee-${index + 64}.webp"
       alt="" width="1256" height="1054" style="--frame-delay:${index}s"
       fetchpriority="${index === 0 ? 'high' : 'low'}">`).join('');
   return `<main id="main" tabindex="-1">
     <section class="hero">
       <div class="hero-copy">
-        ${designDemo ? '<h1>Try a pet photo on a tee</h1>' : '<h1 class="hero-storefront-title">Memories you can wear</h1>'}
+        <h1>Try a pet photo on a tee</h1>
       </div>
       <div class="hero-artwork">
         <div class="hero-tees" role="img" aria-label="White Pawlaroid tee with examples of framed pet photos">${artwork}</div>
       </div>
-      ${designDemo ? `<div class="hero-actions">
+      <div class="hero-actions">
         ${link(`Start with a photo ${chevron}`, createUrl(1, null), 'button hero-button', 'data-restart')}
-      </div>` : '<p class="hero-actions intro-tagline">Custom polaroid-style t-shirt,<br> only for you.</p>'}
+      </div>
     </section>
   </main>`;
 }
@@ -702,14 +701,12 @@ const screens = { '/': creation, '/create': creation, '/cart': cart, '/checkout'
 
 function stopLandingIntro() {
   showLandingIntro = false;
-  clearTimeout(introTimer);
+  cancelIntro?.();
+  cancelIntro = undefined;
 }
 
 function finishLandingIntro() {
-  if (!showLandingIntro) return;
-  const focusWasInIntro = document.querySelector('#main')?.contains(document.activeElement);
-  stopLandingIntro();
-  render(focusWasInIntro);
+  if (showLandingIntro) stopLandingIntro();
 }
 
 async function playLandingSlideshow(slideshow) {
@@ -748,7 +745,7 @@ function render(focus = false) {
   if (pathname === '/create' && editId() && !state.edits[editId()]) {
     history.replaceState({}, '', createUrl(state.draft.step, null));
   }
-  const showLanding = pathname === '/' && (designDemo || showLandingIntro);
+  const showLanding = pathname === '/' && designDemo;
   app.classList.toggle('landing-page', showLanding);
   app.innerHTML = header() + (showLanding ? landing : screens[pathname] ?? creation)() + footer() +
     '<dialog id="bag-drawer" class="bag-drawer" aria-labelledby="bag-drawer-title"></dialog>' +
@@ -764,23 +761,8 @@ function render(focus = false) {
   if (showLanding && designDemo && !reducedMotion.matches) {
     void playLandingSlideshow(app.querySelector('.hero-tees'));
   }
-  if (showLanding && showLandingIntro) {
-    const intro = app.querySelector('.hero-intro');
-    intro.addEventListener('error', finishLandingIntro, { once: true });
-    clearTimeout(introTimer);
-    // The image plays once for about 2.54s. Keep a fixed deadline on slow connections.
-    introTimer = setTimeout(() => {
-      if (!intro.isConnected) return;
-      if (!document.startViewTransition || reducedMotion.matches) {
-        finishLandingIntro();
-        return;
-      }
-      const root = document.documentElement;
-      root.classList.add('intro-crossfade');
-      const transition = document.startViewTransition(finishLandingIntro);
-      const clearCrossfade = () => root.classList.remove('intro-crossfade');
-      transition.finished.then(clearCrossfade, clearCrossfade);
-    }, 2690);
+  if (showLandingIntro && !cancelIntro && pathname === '/') {
+    cancelIntro = playIntro(app, finishLandingIntro);
   }
   const section = pathname === '/policies' ? document.getElementById(route().hash.slice(1)) : null;
   if (section?.classList.contains('policy-section')) {
