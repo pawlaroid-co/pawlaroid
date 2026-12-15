@@ -475,6 +475,7 @@ function reviewView(item, editing) {
       ${designDemo ? '<p>Preview your framed photo on a virtual tee.</p>' : `<div class="review-purchase-options">
         <p class="product-price">${money()}</p>
         <fieldset class="review-sizes" aria-label="Select size">
+          <legend>Select size</legend>
           <div class="segments">${product.sizes.map(size => `<label><input type="radio" name="size" value="${size.id}" ${size.id === item.size ? 'checked' : ''}><span>${size.id}</span></label>`).join('')}</div>
         </fieldset>
       </div>

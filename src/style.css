@@ -539,12 +539,7 @@ legend, .zoom label { font-weight: 700; font-size: 14px; padding: 0; margin-bott
 .photo-action { display: flex; width: fit-content; gap: 8px; margin-inline: auto; text-decoration: none; opacity: .6; }
 .studio-photo-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
 .studio-photo-actions .photo-action { margin-inline: 0; }
-.tee-stage {
-  --review-preview-ratio: 1.402128;
-  position: relative;
-  background: white;
-  aspect-ratio: 1 / var(--review-preview-ratio);
-}
+.tee-stage { position: relative; background: white; }
 .tee-stage > div { width: 100%; max-width: 100%; }
 .mockup-toggle {
   position: absolute;
@@ -585,18 +580,29 @@ legend, .zoom label { font-weight: 700; font-size: 14px; padding: 0; margin-bott
   color: var(--ink);
   font-weight: 900;
 }
+@media (width > 720px) {
+  .review-purchase-options { display: block; margin-top: 16px; }
+  .review-sizes { margin: 25px 0 17px; }
+  .review-sizes .segments { display: flex; flex-wrap: wrap; gap: 7px; }
+  .review-sizes .segments label { flex: none; }
+  .review-sizes .segments span { min-width: clamp(46px, 5vw, 58px); min-height: 46px; }
+  .review-sizes .segments input:checked + span {
+    background: radial-gradient(circle at center, color-mix(in srgb, var(--action) 10%, transparent) 19.5px, transparent 20px);
+  }
+}
 .bag-heading { font-family: inherit; }
 .cart-preview-stage { overflow: hidden; }
 .cart-preview figure { margin: 0; }
 .cart-preview figcaption { text-align: center; color: var(--ink); font-size: 12px; margin-top: 5px; }
 @media (max-width: 720px) {
   .tee-stage {
+    --review-preview-ratio: 1.402128;
     --review-preview-height: calc(var(--review-preview-ratio) * clamp(145px, calc(100svh - 500px), 280px));
     min-height: calc(var(--review-preview-height) + 2px);
-    aspect-ratio: auto;
   }
   .tee-stage > div { width: min(100%, var(--review-preview-height)); }
   .review-purchase-options { margin-top: 4px; }
+  .review-sizes legend { display: none; }
 }
 @media (max-width: 380px) {
   .review-heading { margin-bottom: 8.5px; }
