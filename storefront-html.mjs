@@ -7,7 +7,7 @@ const loadingMain = '<main id="main" class="shell"><p>Loading Pawlaroid…</p></
 
 export function storefrontHome(page) {
   return page.replace('<!-- homepage metadata -->', `<link rel="canonical" href="${homeUrl}">`)
-    .replace(loadingMain, `<main id="main" class="shell"><h1>Custom Pet Photo T-Shirt</h1>
+    .replace(loadingMain, `<main id="main" class="shell"><h1>Polaroid-Style Custom Photo T-Shirt</h1>
       <p>${productDescription}</p><a class="text-link product-details-link" href="${productPath}">${productDetailsLabel}</a></main>`);
 }
 
@@ -33,7 +33,7 @@ export function storefrontProduct(page) {
   };
   const metadata = `<link rel="canonical" href="${productUrl}">\n  <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
   return page.replace('<!-- homepage metadata -->', metadata)
-    .replace('<title>Custom Pet Photo T-Shirt | Pawlaroid</title>', '<title>The Pawlaroid Tee | Custom Pet Photo T-Shirt</title>')
+    .replace('<title>Polaroid-Style Custom Photo T-Shirt | Pawlaroid</title>', '<title>The Pawlaroid Tee | Custom Pet Photo T-Shirt</title>')
     .replace(`<meta property="og:url" content="${homeUrl}">`, `<meta property="og:url" content="${productUrl}">`)
     .replace(loadingMain,
       `<main id="main">${productSection()}</main>`);

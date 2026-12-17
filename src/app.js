@@ -552,7 +552,7 @@ function bagDrawerContent() {
 }
 
 function cart() {
-  if (!state.cart.length) return `<main id="main" tabindex="-1" class="shell empty"><p class="eyebrow">YOUR BAG</p><h1>Your bag is empty.</h1><p>Turn a favorite pet photo into your first Pawlaroid tee.</p>${link('Create a shirt ' + arrow, createUrl(state.draft.step, null), 'button primary')}</main>`;
+  if (!state.cart.length) return `<main id="main" tabindex="-1" class="shell empty"><p class="eyebrow">YOUR BAG</p><h1>Your bag is empty.</h1><p>Turn a favorite photo into your first memorable Pawlaroid tee.</p>${link('Create a shirt ' + arrow, createUrl(state.draft.step, null), 'button primary')}</main>`;
   return `<main id="main" tabindex="-1" class="shell">
     <div class="cart-grid">
       <div class="cart-heading">

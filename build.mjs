@@ -14,7 +14,7 @@ await mkdir(destination('src/vendor/'), { recursive: true });
 const page = await readFile(source('index.html'), 'utf8');
 const sitePage = storefront ? storefrontHome(page) : page
   .replace('<head>', '<head>\n  <meta name="pawlaroid-mode" content="design-demo">')
-  .replace('Make a custom pet photo T-shirt with a framed Polaroid-style print. Preview The Pawlaroid Tee, a regular-fit tee made from 100% cotton.', 'Try a pet photo on a virtual Pawlaroid tee in this interactive design demo.');
+  .replace('Your photo in a Polaroid-style frame, printed on a designer quality T-shirt made from 100% cotton.', 'Try a pet photo on a virtual Pawlaroid tee in this interactive design demo.');
 const policyContent = storefront ? await loadPolicyContent() : null;
 await Promise.all([
   writeFile(destination('index.html'), sitePage),
