@@ -2,6 +2,7 @@
   color-scheme: light;
   --paper: #fff;
   --box-radius: 16px;
+  --button-radius: 4px;
   --line: #d8d8d8;
   --brand-blue: #005879;
   --ink: #191815;
@@ -22,7 +23,8 @@ main:focus { outline: none; }
 img { display: block; max-width: 100%; }
 button, input, select { font: inherit; color: inherit; }
 button, select, summary { cursor: pointer; }
-button, .button, .segments span { border-radius: 0; }
+button, .segments span { border-radius: 0; }
+.button, .crop-grid .segments span { border-radius: var(--button-radius); }
 button:disabled { cursor: default; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
@@ -193,7 +195,17 @@ h2 { font-size: clamp(29px, 4.2vw, 52px); line-height: 1.06; }
   transform: translate(-50%, -14%);
 }
 .upload-panel { text-align: center; max-width: 720px; margin-inline: auto; }
-.product-details-link { position: relative; align-self: center; }
+.product-details-link {
+  --hit-area-inset: 6px;
+  position: relative;
+  align-self: center;
+  padding-inline: 10px;
+  border-block: var(--hit-area-inset) solid transparent;
+  border-radius: var(--button-radius) / calc(var(--button-radius) + var(--hit-area-inset));
+  background: #aeaeae padding-box;
+  color: white;
+  text-decoration: none;
+}
 .product-section {
   position: relative;
   z-index: 1;
